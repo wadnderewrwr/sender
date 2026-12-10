@@ -1,0 +1,8 @@
+{
+  "name": "Nacional Sender - Assistido",
+  "description": "Sistema de fila assistida para organizar contatos autorizados e preparar conversas no WhatsApp Web com validação de consentimento, travas operacionais e lista de supressão.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nacional Sender</title><link rel="stylesheet" href="style.css"></head>
+<body><main class="app">
+<header><div class="logo">NC</div><div><h1>Nacional Sender</h1><p>Fila assistida • versão 1.1.0</p></div><span id="status" class="status">PAUSADO</span></header>
+<div class="warning"><b>Envio assistido:</b> o sistema abre a conversa com o texto preenchido. Você confere e clica em Enviar no WhatsApp. Não automatiza disparos nem usa APIs privadas.</div>
+<section class="card"><h2>Importar Excel / CSV</h2><input id="file" type="file" accept=".xlsx,.xls,.csv"><p class="hint">Colunas obrigatórias: telefone, mensagem e consentimento. Somente SIM/TRUE/1 libera o contato. Nome é opcional.</p><button id="import" class="secondary">Importar contatos</button><div id="importMsg" class="hint"></div></section>
+<section class="card"><h2>Travas rígidas</h2><div class="grid">
+<label>Intervalo mínimo (seg.)<input id="minGap" type="number" min="60" max="3600" value="180"></label>
+<label>Máximo por hora<input id="hourCap" type="number" min="1" max="20" value="5"></label>
+<label>Máximo por dia<input id="dayCap" type="number" min="1" max="50" value="20"></label>
+<label>Início permitido<input id="startTime" type="time" value="08:00"></label>
+<label>Fim permitido<input id="endTime" type="time" value="17:30"></label></div>
+<label class="check"><input id="weekdays" type="checkbox" checked> Somente segunda a sexta</label>
+<button id="saveRules">Salvar regras</button><p class="hint">O intervalo mínimo é um controle operacional configurável, não uma garantia contra bloqueios nem um limite oficial do WhatsApp.</p></section>
+<section class="card"><div class="row"><h2>Fila de contatos</h2><button id="toggle" class="secondary">Ativar fila</button></div>
+<div class="stats"><div><b id="pending">0</b><small>Pendentes</small></div><div><b id="opened">0</b><small>Conversas abertas</small></div><div><b id="blocked">0</b><small>Sem autorização/bloqueados</small></div><div><b id="wait">Livre</b><small>Próxima liberação</small></div></div>
+<div id="list" class="list">Nenhum contato carregado.</div>
+<div class="buttons"><button id="next">Abrir próximo WhatsApp</button><button id="mark" class="secondary" disabled>Marcar enviado</button><button id="skip" class="secondary" disabled>Pular</button></div>
+<p id="current" class="hint">A fila começa pausada. Ative depois de revisar a planilha.</p></section>
+<section class="card"><h2>Lista de supressão</h2><div class="row"><input id="blockPhone" placeholder="Telefone com DDD / código do país"><button id="block" class="secondary">Bloquear</button></div><div id="blocks" class="hint"></div></section>
+<footer>Dados locais no Chrome. Use somente contatos que esperam ou autorizaram receber comunicações comerciais.</footer>
+</main><script src="xlsx.full.min.js"></script><script src="popup.js"></script></body></html>

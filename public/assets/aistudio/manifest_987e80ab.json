@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "Nacional Sender - Assistido",
+  "version": "1.1.0",
+  "description": "Fila assistida para WhatsApp Web com revisão e confirmação manual de cada mensagem.",
+  "permissions": ["storage"],
+  "action": {"default_popup": "popup.html", "default_title": "Nacional Sender"}
+}
